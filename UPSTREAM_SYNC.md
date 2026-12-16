@@ -86,6 +86,49 @@ Deferred:
 
 ## Recurring Review
 
+## Vendor Reproduction Fix - 2026-12-13
+
+Reviewed upstream through `6f186d8db0539f7deb2cc53808619790c9d0f49f`.
+Fixed the local embedded-error generator: 0.9.10 had inadvertently replaced
+the base 0.9.9 adaptation with an incremental-only patch, although the vendor
+pipeline supplies pristine pinned source. The generator now applies both
+reviewed adaptations in one pass. A regression verifies the pristine source
+SHA-256, exact runtime reproduction and rejection of changed/repeated anchors.
+Runtime bytes, version, base pin, download sizes and hashes are unchanged.
+
+Deferred upstream NVIDIA/Star-gate and local-hub additions, Responses pairing,
+egress changes and the broader non-SSE deadline rewrite pending focused
+compatibility validation. No new upstream runtime code was imported this run.
+
+## 0.9.10 - 2026-12-10
+
+Reviewed upstream through `5dbc301dfbb0fbee3606f14e5aa5532dceafa6c7`.
+Selectively ported upstream `f69e784`: classify in-band 4xx values and TRAE
+`EntryTooBig`/body-size messages as non-retryable client errors when HTTP
+status is absent or successful. Explicit HTTP failures and Magpie-specific
+authorization, region, quota and unavailable-model meanings retain priority;
+408/425 remain retryable. The focused regression test covers error statuses,
+body-size phrases and those precedence rules. No network destinations,
+credentials or channel bundles changed.
+
+Recorded the adapted `src/http.js` hash and registered a fail-closed vendor
+patch. The pinned base snapshot and pristine source inventory are unchanged.
+Deferred the upstream's broad channel, desktop, UI and plugin-platform changes.
+
+## 0.9.9 - 2026-12-06
+
+Reviewed upstream through `280d2a499be52790aa6d73997e29ccb03fb5cf25`.
+Selectively ported `3a621b1eaf3daab533616778ee620e22f0292ba8`: classify
+embedded authentication, rate-limit and invalid-request errors when the HTTP
+status is successful or absent. Existing explicit HTTP, authorization, region
+and model-unavailable classifications retain priority. Rate-limit retry delay
+is preserved. No network destinations or credential handling were added.
+
+Registered a fail-closed vendor adaptation and updated the adapted HTTP-file
+hash. The base snapshot, pristine download sizes/hashes and source inventory
+remain unchanged. Deferred upstream platform, installer and UI rewrites and
+EAC trust migration; no claim of live EAC connectivity or issue #19 resolution.
+
 ## 0.9.8 - 2026-11-27
 
 Reviewed upstream through `e72860ed266851465516e761fa021cfbccb0be87`.
